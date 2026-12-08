@@ -1,0 +1,628 @@
+title = "Real-line analysis"
+
+[[entries]]
+id = "analysis_closed_interval"
+title = "Membership in a closed interval"
+section = "1 · Order and distance"
+kind = "definition"
+statement = "x ∈ [a, b] ↔ a ≤ x ∧ x ≤ b"
+signature = "(a b x : ℝ) : Prop"
+value = "a ≤ x ∧ x ≤ b"
+latex = "x\\in[a,b]\\quad\\Longleftrightarrow\\quad a\\le x\\land x\\le b"
+notation = "$3\\in[$1,$2]"
+parameter_docs = { a = "Left endpoint.", b = "Right endpoint.", x = "Candidate member." }
+guidance = '''
+**Read the parameters.** The first two arguments mark the endpoints. The last argument is the candidate point. Membership supplies two comparisons, with the point on opposite sides.
+
+**Boundary check.** Both inequalities are weak, so endpoints can belong. When the left endpoint exceeds the right endpoint, those comparisons are incompatible.
+'''
+
+[[entries]]
+id = "analysis_left_endpoint"
+title = "Include the left endpoint"
+section = "1 · Order and distance"
+kind = "theorem"
+statement = "(a ≤ b) → (prooflab_analysis_closed_interval a b a)"
+goal = "prooflab_analysis_closed_interval a b a"
+variables = [{ id = "a", type = "ℝ" }, { id = "b", type = "ℝ" }]
+hypotheses = [{ id = "hab", type = "a ≤ b" }]
+worked = true
+proof = '''
+Unfold [analysis_closed_interval].
+Split.
+Case left:
+  By reflexivity.
+Case right:
+  Use [hab].
+'''
+latex = "a\\le b\\quad\\Longrightarrow\\quad a\\in[a,b]"
+guidance = '''
+**Read the target.** Put the candidate `a` into each part of the membership definition. The first comparison says `a ≤ a`. The second is already the hypothesis.
+
+**Follow the proof.** Unfolding here reveals the two mathematical conditions, then `Split.` creates one goal per condition. Compare the target in each case with the statement of `hab`.
+'''
+
+[[entries]]
+id = "analysis_right_endpoint"
+title = "Include the right endpoint"
+section = "1 · Order and distance"
+kind = "theorem"
+statement = "(a ≤ b) → (prooflab_analysis_closed_interval a b b)"
+goal = "prooflab_analysis_closed_interval a b b"
+variables = [{ id = "a", type = "ℝ" }, { id = "b", type = "ℝ" }]
+hypotheses = [{ id = "hab", type = "a ≤ b" }]
+latex = "a\\le b\\quad\\Longrightarrow\\quad b\\in[a,b]"
+guidance = '''
+**Plan.** Use the same endpoint condition as the worked example. Substitute the right endpoint for the point and predict which comparison remains reflexive.
+
+**Check.** In the Goals view, the two conditions retain their order in the conjunction. Decide where to cite `hab`.
+'''
+
+[[entries]]
+id = "analysis_nested_intervals"
+title = "Enlarge an interval"
+section = "1 · Order and distance"
+kind = "theorem"
+statement = "(c ≤ a) ∧ (b ≤ d) ∧ (prooflab_analysis_closed_interval a b x) → (prooflab_analysis_closed_interval c d x)"
+goal = "prooflab_analysis_closed_interval c d x"
+variables = [{ id = "a", type = "ℝ" }, { id = "b", type = "ℝ" }, { id = "c", type = "ℝ" }, { id = "d", type = "ℝ" }, { id = "x", type = "ℝ" }]
+hypotheses = [{ id = "lower", type = "c ≤ a" }, { id = "upper", type = "b ≤ d" }, { id = "hx", type = "prooflab_analysis_closed_interval a b x" }]
+latex = "(c\\le a)\\land(b\\le d)\\land(x\\in[a,b])\\quad\\Longrightarrow\\quad x\\in[c,d]"
+guidance = '''
+**Plan.** The new interval extends farther to the left and right. Write the two chains of inequalities with `x` as the point to keep.
+
+**Check.** The old membership can be taken apart into two facts because its definition is a conjunction. For transitivity, inspect the middle term in each chain before choosing the order of the arguments.
+'''
+
+[[entries]]
+id = "analysis_point_interval"
+title = "Pin down a point in a singleton interval"
+section = "1 · Order and distance"
+kind = "theorem"
+statement = "(prooflab_analysis_closed_interval a a x) → (x = a)"
+goal = "x = a"
+variables = [{ id = "a", type = "ℝ" }, { id = "x", type = "ℝ" }]
+hypotheses = [{ id = "hx", type = "prooflab_analysis_closed_interval a a x" }]
+latex = "x\\in[a,a]\\quad\\Longrightarrow\\quad x=a"
+guidance = '''
+**Plan.** With equal endpoints, a point must be no smaller and no larger than the same number. Extract both weak inequalities from `hx`.
+
+**Use the tutorial.** `[tutorial_le_antisymm]` proves equality from two opposite weak inequalities. Arrange the extracted facts in the order demanded by the goal `x = a`.
+'''
+
+[[entries]]
+id = "analysis_distance_symmetric"
+title = "Swap the points in a distance"
+section = "1 · Order and distance"
+kind = "theorem"
+statement = "|x - y| = |y - x|"
+goal = "|x - y| = |y - x|"
+variables = [{ id = "x", type = "ℝ" }, { id = "y", type = "ℝ" }]
+library = true
+proof = '''
+Use Lean abs_sub_comm with (x), (y).
+'''
+latex = "|x-y|=|y-x|"
+parameter_docs = { x = "First point.", y = "Second point." }
+guidance = '''
+**Read the statement.** Reversing the subtraction reverses the sign. Absolute value removes that sign, so the distance is unchanged.
+
+**Reuse.** The two real points can be supplied in either order, depending on which orientation a later rewrite needs.
+'''
+
+[[entries]]
+id = "analysis_distance_triangle"
+title = "Route a distance through a third point"
+section = "1 · Order and distance"
+kind = "theorem"
+statement = "|x - z| ≤ |x - y| + |y - z|"
+goal = "|x - z| ≤ |x - y| + |y - z|"
+variables = [{ id = "x", type = "ℝ" }, { id = "y", type = "ℝ" }, { id = "z", type = "ℝ" }]
+worked = true
+proof = '''
+To show [sum]: x - z = (x - y) + (y - z)
+  By polynomial identity.
+Rewrite [sum].
+Apply [tutorial_abs_triangle].
+'''
+latex = "|x-z|\\le |x-y|+|y-z|"
+guidance = '''
+**Read the target.** The distance from `x` to `z` is bounded by the two segments through `y`. Inside the left absolute value, first insert the middle point by writing the direct difference as a sum of the two differences.
+
+**Follow the proof.** Polynomial identity closes the sum equality, then the tutorial's triangle inequality applies to the whole sum. This transformation makes the middle point explicit.
+'''
+
+[[entries]]
+id = "analysis_distance_squeezed"
+title = "Bound a distance by bounding both signs"
+section = "1 · Order and distance"
+kind = "theorem"
+statement = "(-r ≤ x - y) ∧ (x - y ≤ r) → (|x - y| ≤ r)"
+goal = "|x - y| ≤ r"
+variables = [{ id = "x", type = "ℝ" }, { id = "y", type = "ℝ" }, { id = "r", type = "ℝ" }]
+hypotheses = [{ id = "lower", type = "-r ≤ x - y" }, { id = "upper", type = "x - y ≤ r" }]
+latex = "(-r\\le x-y)\\land(x-y\\le r)\\quad\\Longrightarrow\\quad |x-y|\\le r"
+guidance = '''
+**Plan.** Rewrite the problem in terms of the signed difference. The two bounds describe an interval centered at zero.
+
+**Check.** Lean's `abs_le` relates an absolute-value bound to a conjunction. Decide which direction of that equivalence produces an absolute-value statement.
+'''
+
+[[entries]]
+id = "analysis_upper_bound"
+title = "Upper bound"
+section = "2 · Upper bounds and completeness"
+kind = "definition"
+statement = "UpperBound(S, u) ↔ ∀ x ∈ S, x ≤ u"
+signature = "(S : Set ℝ) (u : ℝ) : Prop"
+value = "∀ x : ℝ, x ∈ S → x ≤ u"
+latex = "\\operatorname{UpperBound}(S,u)\\quad\\Longleftrightarrow\\quad\\forall x\\in S,\\ x\\le u"
+notation = "\\operatorname{UpperBound}($1,$2)"
+parameter_docs = { S = "Set to be bounded.", u = "Candidate upper bound." }
+guidance = '''
+**Read the quantifiers.** Pick any member of the set and compare it with the candidate bound. The definition places no membership condition on the bound itself.
+
+**Compare examples.** Both 1 and 2 bound the set of real numbers below 1. Asking for the least upper bound is an additional requirement.
+'''
+
+[[entries]]
+id = "analysis_lub"
+title = "Least upper bound"
+section = "2 · Upper bounds and completeness"
+kind = "definition"
+statement = "LeastUpperBound(S, u) ↔ UpperBound(S, u) ∧ (∀ v, UpperBound(S, v) → u ≤ v)"
+signature = "(S : Set ℝ) (u : ℝ) : Prop"
+value = "prooflab_analysis_upper_bound S u ∧ (∀ v : ℝ, prooflab_analysis_upper_bound S v → u ≤ v)"
+latex = "\\operatorname{LeastUpperBound}(S,u)\\quad\\Longleftrightarrow\\quad\\operatorname{UpperBound}(S,u)\\land(\\forall v,\\operatorname{UpperBound}(S,v)\\to u\\le v)"
+notation = "\\operatorname{LeastUpperBound}($1,$2)"
+parameter_docs = { S = "Set to be bounded.", u = "Candidate least upper bound." }
+guidance = '''
+**Read the two duties.** Verify that `u` bounds every member. Then start with any other bound and show that `u` is no larger.
+
+**Distinguish notions.** A maximum must lie in the set. A least upper bound need not be a member. The set of numbers strictly below 1 makes the distinction concrete.
+'''
+
+[[entries]]
+id = "analysis_raise_upper_bound"
+title = "Raise an upper bound"
+section = "2 · Upper bounds and completeness"
+kind = "theorem"
+statement = "(prooflab_analysis_upper_bound S u) ∧ (u ≤ v) → (prooflab_analysis_upper_bound S v)"
+goal = "prooflab_analysis_upper_bound S v"
+variables = [{ id = "S", type = "Set ℝ" }, { id = "u", type = "ℝ" }, { id = "v", type = "ℝ" }]
+hypotheses = [{ id = "hu", type = "prooflab_analysis_upper_bound S u" }, { id = "huv", type = "u ≤ v" }]
+worked = true
+proof = '''
+Unfold [analysis_upper_bound].
+Introduce x.
+Introduce hx.
+To show [hxu]: x ≤ u
+  Use [hu] with (x), (hx).
+Use Lean le_trans with (hxu), (huv).
+'''
+latex = "\\operatorname{UpperBound}(S,u)\\land u\\le v\\quad\\Longrightarrow\\quad\\operatorname{UpperBound}(S,v)"
+guidance = '''
+**Read the statement.** An upper bound can be made larger. Start with an arbitrary member and use the old universal bound at that point.
+
+**Follow the proof.** The named fact `hxu` is the specialization of `hu` at `x`. The membership proof `hx` is the second argument. The final comparison composes the fact with `u ≤ v`.
+'''
+
+[[entries]]
+id = "analysis_maximum_is_lub"
+title = "Turn a maximum into a least upper bound"
+section = "2 · Upper bounds and completeness"
+kind = "theorem"
+statement = "(u ∈ S) ∧ (prooflab_analysis_upper_bound S u) → (prooflab_analysis_lub S u)"
+goal = "prooflab_analysis_lub S u"
+variables = [{ id = "S", type = "Set ℝ" }, { id = "u", type = "ℝ" }]
+hypotheses = [{ id = "hm", type = "u ∈ S" }, { id = "hu", type = "prooflab_analysis_upper_bound S u" }]
+latex = "u\\in S\\land\\operatorname{UpperBound}(S,u)\\quad\\Longrightarrow\\quad\\operatorname{LeastUpperBound}(S,u)"
+guidance = '''
+**Plan.** You have both the universal comparison and membership of the candidate maximum. The universal comparison already establishes that the candidate bounds the set.
+
+**Check.** To establish minimality, introduce another bound and ask what that bound says at the candidate maximum. Which hypothesis justifies choosing that point?
+'''
+
+[[entries]]
+id = "analysis_lub_unique"
+title = "Prove the least upper bound is unique"
+section = "2 · Upper bounds and completeness"
+kind = "theorem"
+statement = "(prooflab_analysis_lub S u) ∧ (prooflab_analysis_lub S v) → (u = v)"
+goal = "u = v"
+variables = [{ id = "S", type = "Set ℝ" }, { id = "u", type = "ℝ" }, { id = "v", type = "ℝ" }]
+hypotheses = [{ id = "hu", type = "prooflab_analysis_lub S u" }, { id = "hv", type = "prooflab_analysis_lub S v" }]
+latex = "\\operatorname{LeastUpperBound}(S,u)\\land\\operatorname{LeastUpperBound}(S,v)\\quad\\Longrightarrow\\quad u=v"
+guidance = '''
+**Plan.** Minimality compares a least upper bound with any upper bound. Use that property twice, exchanging the roles of the two candidates.
+
+**Check.** The equality criterion comes from the tutorial via `[tutorial_le_antisymm]`. Before applying it, identify the pair of weak inequalities and the witness for each comparison.
+'''
+
+[[entries]]
+id = "analysis_supremum_is_lub"
+title = "Use completeness of the reals"
+section = "2 · Upper bounds and completeness"
+kind = "theorem"
+statement = "(S.Nonempty) ∧ (BddAbove S) → (prooflab_analysis_lub S (sSup S))"
+goal = "prooflab_analysis_lub S (sSup S)"
+variables = [{ id = "S", type = "Set ℝ" }]
+hypotheses = [{ id = "nonempty", type = "S.Nonempty" }, { id = "bounded", type = "BddAbove S" }]
+library = true
+proof = '''
+Unfold [analysis_lub].
+Split.
+Case left:
+  Unfold [analysis_upper_bound].
+  Introduce x.
+  Introduce hx.
+  Use Lean le_csSup with (bounded), (hx).
+Case right:
+  Introduce v.
+  Introduce hv.
+  Use Lean csSup_le with (nonempty), (hv).
+'''
+latex = "S\\ne\\varnothing\\land\\operatorname{BddAbove}(S)\\quad\\Longrightarrow\\quad\\operatorname{LeastUpperBound}(S,\\sup S)"
+parameter_docs = { S = "A set of reals.", nonempty = "A witness that some real belongs to S.", bounded = "A witness that S has an upper bound." }
+guidance = '''
+**Read the assumptions.** A nonempty set of reals with an upper bound has a real supremum. Lean spells it `sSup S`. The nonempty and boundedness assumptions are the hypotheses under which the supremum has its intended meaning.
+
+**Follow the proof.** Mathlib supplies the two mathematical facts about this supremum. Membership gives a comparison to it by `le_csSup`. Any upper bound compares in the other direction by `csSup_le`. Combining them gives the two duties in our definition.
+'''
+
+[[entries]]
+id = "analysis_supremum_of_maximum"
+title = "Identify the supremum when a maximum exists"
+section = "2 · Upper bounds and completeness"
+kind = "theorem"
+statement = "(u ∈ S) ∧ (prooflab_analysis_upper_bound S u) → (sSup S = u)"
+goal = "sSup S = u"
+variables = [{ id = "S", type = "Set ℝ" }, { id = "u", type = "ℝ" }]
+hypotheses = [{ id = "hm", type = "u ∈ S" }, { id = "hu", type = "prooflab_analysis_upper_bound S u" }]
+latex = "u\\in S\\land\\operatorname{UpperBound}(S,u)\\quad\\Longrightarrow\\quad\\sup S=u"
+guidance = '''
+**Plan.** One candidate is the real supremum. The other is the specified maximum. Show that both satisfy the same least-upper-bound property and then use uniqueness.
+
+**Check.** The maximum supplies the witnesses for nonemptiness and boundedness. Read the goals arising from the completeness rule so you can see where each witness is needed.
+'''
+
+[[entries]]
+id = "analysis_nat_above"
+title = "Find a natural number above any real"
+section = "3 · The Archimedean principle"
+kind = "theorem"
+statement = "∃ n : Nat, x < (n : ℝ)"
+goal = "∃ n : Nat, x < (n : ℝ)"
+variables = [{ id = "x", type = "ℝ" }]
+library = true
+proof = '''
+Use Lean exists_nat_gt with (x).
+'''
+latex = "\\exists n\\in\\mathbb N,\\quad x<n"
+parameter_docs = { x = "The real threshold the natural must exceed." }
+guidance = '''
+**Read the cast.** The witness is natural, but it is compared with `x` as a real number. The notation `(n : ℝ)` makes the change of type explicit.
+
+**Reuse.** The Archimedean property gives a witness beyond a threshold you choose. Later proofs can choose the threshold according to the inequality they need.
+'''
+
+[[entries]]
+id = "analysis_one_index_two_thresholds"
+title = "Clear two real thresholds with one index"
+section = "3 · The Archimedean principle"
+kind = "theorem"
+statement = "∃ n : Nat, a < (n : ℝ) ∧ b < (n : ℝ)"
+goal = "∃ n : Nat, a < (n : ℝ) ∧ b < (n : ℝ)"
+variables = [{ id = "a", type = "ℝ" }, { id = "b", type = "ℝ" }]
+latex = "\\exists n\\in\\mathbb N,\\quad a<n\\land b<n"
+guidance = '''
+**Plan.** Choose a single real threshold that dominates both given reals. The Archimedean principle then supplies a natural number above it.
+
+**Check.** Unpack the existential fact to name the index and its comparison. Each final comparison combines one weak inequality and the strict inequality for the index.
+'''
+
+[[entries]]
+id = "analysis_large_n_small_product"
+title = "Make a positive tolerance times an index exceed one"
+section = "3 · The Archimedean principle"
+kind = "theorem"
+statement = "(0 < epsilon) → (∃ n : Nat, 1 < epsilon * (n : ℝ))"
+goal = "∃ n : Nat, 1 < epsilon * (n : ℝ)"
+variables = [{ id = "epsilon", type = "ℝ" }]
+hypotheses = [{ id = "positive", type = "0 < epsilon" }]
+latex = "0<\\varepsilon\\quad\\Longrightarrow\\quad\\exists n\\in\\mathbb N,\\ 1<\\varepsilon n"
+guidance = '''
+**Plan.** Translate the product comparison into a lower bound on the natural index. Here the natural threshold is the reciprocal of the tolerance.
+
+**Check.** Clearing the denominator requires `0 < epsilon` to preserve the strict inequality. The Lean equivalence `div_lt_iff₀` takes precisely that positivity fact before giving the two directions.
+'''
+
+[[entries]]
+id = "analysis_seq_limit"
+title = "Convergence of a real sequence"
+section = "4 · Sequential limits"
+kind = "definition"
+statement = "SeqLimit(u, l) ↔ ∀ ε > 0, ∃ N, ∀ n ≥ N, |u n - l| < ε"
+signature = "(u : Nat → ℝ) (l : ℝ) : Prop"
+value = "∀ epsilon : ℝ, 0 < epsilon → ∃ N : Nat, ∀ n : Nat, N ≤ n → |u n - l| < epsilon"
+latex = "\\operatorname{SeqLimit}(u,\\ell)\\quad\\Longleftrightarrow\\quad\\forall\\varepsilon>0,\\ \\exists N\\in\\mathbb N,\\ \\forall n\\ge N,\\ |u(n)-\\ell|<\\varepsilon"
+notation = "$1\\longrightarrow $2"
+parameter_docs = { u = "A real sequence indexed by natural numbers.", l = "Candidate limit." }
+guidance = '''
+**Read the quantifier order.** A positive tolerance is supplied first. Your threshold may depend on it. The bound must then hold at every index beyond the threshold.
+
+**Read distance.** The difference is measured in absolute value. The inequality is strict, so equality with a positive tolerance would not suffice.
+'''
+
+[[entries]]
+id = "analysis_constant_limit"
+title = "A constant sequence tends to its value"
+section = "4 · Sequential limits"
+kind = "theorem"
+statement = "prooflab_analysis_seq_limit (fun n => c) c"
+goal = "prooflab_analysis_seq_limit (fun n => c) c"
+variables = [{ id = "c", type = "ℝ" }]
+worked = true
+proof = '''
+Unfold [analysis_seq_limit].
+Introduce epsilon.
+Introduce positive.
+Witness 0.
+Introduce n.
+Introduce hn.
+By simplification.
+'''
+latex = "(n\\mapsto c)\\longrightarrow c"
+guidance = '''
+**Read the target.** After introducing the tolerance and its positivity, choose a threshold. At every index the term equals the candidate limit.
+
+**Follow the proof.** The threshold 0 works because the error is zero at every index. Simplification reduces the error and uses the strict positivity of the tolerance. Keep this quantifier pattern in mind for the nonconstant examples.
+'''
+
+[[entries]]
+id = "analysis_eventually_constant"
+title = "Ignore finitely many exceptional terms"
+section = "4 · Sequential limits"
+kind = "theorem"
+statement = "(∀ n : Nat, N ≤ n → u n = l) → (prooflab_analysis_seq_limit u l)"
+goal = "prooflab_analysis_seq_limit u l"
+variables = [{ id = "u", type = "Nat → ℝ" }, { id = "l", type = "ℝ" }, { id = "N", type = "Nat" }]
+hypotheses = [{ id = "stable", type = "∀ n : Nat, N ≤ n → u n = l" }]
+latex = "(\\forall n\\ge N,\\ u(n)=\\ell)\\quad\\Longrightarrow\\quad u\\longrightarrow\\ell"
+guidance = '''
+**Plan.** You already have a threshold after which the sequence is equal to the target. Decide whether the threshold needs to change with the tolerance.
+
+**Check.** First specialize the eventual equality to the arbitrary tail index. Rewrite the error using that equality. The remaining strict comparison should follow only from the sign of the tolerance.
+'''
+
+[[entries]]
+id = "analysis_shift_limit"
+title = "Translate a convergent sequence"
+section = "4 · Sequential limits"
+kind = "theorem"
+statement = "(prooflab_analysis_seq_limit u l) → (prooflab_analysis_seq_limit (fun n => u n + c) (l + c))"
+goal = "prooflab_analysis_seq_limit (fun n => u n + c) (l + c)"
+variables = [{ id = "u", type = "Nat → ℝ" }, { id = "l", type = "ℝ" }, { id = "c", type = "ℝ" }]
+hypotheses = [{ id = "hu", type = "prooflab_analysis_seq_limit u l" }]
+latex = "u\\longrightarrow\\ell\\quad\\Longrightarrow\\quad(n\\mapsto u(n)+c)\\longrightarrow\\ell+c"
+guidance = '''
+**Plan.** Translating both the terms and their limit has no effect on their distance. Use the original limit at the same tolerance and decide how its threshold transfers.
+
+**Check.** The anonymous sequence unfolds by computation when evaluated at `n`. Expose the subtraction as needed, then write the algebraic equality expressing cancellation of the translation.
+'''
+
+[[entries]]
+id = "analysis_negation_limit"
+title = "Negate the sequence and its limit"
+section = "4 · Sequential limits"
+kind = "theorem"
+statement = "(prooflab_analysis_seq_limit u l) → (prooflab_analysis_seq_limit (fun n => -u n) (-l))"
+goal = "prooflab_analysis_seq_limit (fun n => -u n) (-l)"
+variables = [{ id = "u", type = "Nat → ℝ" }, { id = "l", type = "ℝ" }]
+hypotheses = [{ id = "hu", type = "prooflab_analysis_seq_limit u l" }]
+latex = "u\\longrightarrow\\ell\\quad\\Longrightarrow\\quad(n\\mapsto-u(n))\\longrightarrow-\\ell"
+guidance = '''
+**Plan.** The original limit again supplies the threshold. The new error is a distance whose arguments have changed order.
+
+**Check.** Translate the signed difference to the reverse subtraction, then use the symmetry rule from the first chapter. The original tail estimate has the correct orientation once the distance is rewritten.
+'''
+
+[[entries]]
+id = "analysis_sum_limit"
+title = "Add two limits by splitting the tolerance"
+section = "4 · Sequential limits"
+kind = "theorem"
+statement = "(prooflab_analysis_seq_limit u l) ∧ (prooflab_analysis_seq_limit v m) → (prooflab_analysis_seq_limit (fun n => u n + v n) (l + m))"
+goal = "prooflab_analysis_seq_limit (fun n => u n + v n) (l + m)"
+variables = [{ id = "u", type = "Nat → ℝ" }, { id = "v", type = "Nat → ℝ" }, { id = "l", type = "ℝ" }, { id = "m", type = "ℝ" }]
+hypotheses = [{ id = "hu", type = "prooflab_analysis_seq_limit u l" }, { id = "hv", type = "prooflab_analysis_seq_limit v m" }]
+worked = true
+proof = '''
+Unfold [analysis_seq_limit].
+Introduce epsilon.
+Introduce positive.
+To show [halfPositive]: 0 < epsilon / 2
+  By linear arithmetic.
+To show [firstTail]: ∃ N : Nat, ∀ n : Nat, N ≤ n → |u n - l| < epsilon / 2
+  Use [hu] with (epsilon / 2), (halfPositive).
+To show [secondTail]: ∃ N : Nat, ∀ n : Nat, N ≤ n → |v n - m| < epsilon / 2
+  Use [hv] with (epsilon / 2), (halfPositive).
+Take [firstTail] apart as N1, first.
+Take [secondTail] apart as N2, second.
+Witness (max N1 N2).
+Introduce n.
+Introduce hn.
+To show [firstIndex]: N1 ≤ n
+  Use Lean le_trans with (le_max_left N1 N2), (hn).
+To show [secondIndex]: N2 ≤ n
+  Use Lean le_trans with (le_max_right N1 N2), (hn).
+To show [firstError]: |u n - l| < epsilon / 2
+  Use [first] with (n), (firstIndex).
+To show [secondError]: |v n - m| < epsilon / 2
+  Use [second] with (n), (secondIndex).
+To show [triangle]: |(u n - l) + (v n - m)| ≤ |u n - l| + |v n - m|
+  Apply [tutorial_abs_triangle].
+Change goal to |u n + v n - (l + m)| < epsilon.
+To show [difference]: u n + v n - (l + m) = (u n - l) + (v n - m)
+  By polynomial identity.
+Rewrite [difference].
+By linear arithmetic.
+'''
+latex = "u\\longrightarrow\\ell\\land v\\longrightarrow m\\quad\\Longrightarrow\\quad(n\\mapsto u(n)+v(n))\\longrightarrow\\ell+m"
+guidance = '''
+**Read the target.** A sum error is made from the two separate errors. Reserve half of the requested tolerance for each error and use the maximum of the two thresholds to control them simultaneously.
+
+**Follow the proof.** After specializing both estimates, use the tutorial's triangle inequality on the sum of the signed errors. The final arithmetic combines two strict half-tolerance estimates and the weak triangle bound.
+'''
+
+[[entries]]
+id = "analysis_reciprocal_limit"
+title = "Show the reciprocal sequence tends to zero"
+section = "4 · Sequential limits"
+kind = "theorem"
+statement = "prooflab_analysis_seq_limit (fun (n : Nat) => 1 / (n : ℝ)) 0"
+goal = "prooflab_analysis_seq_limit (fun (n : Nat) => 1 / (n : ℝ)) 0"
+latex = "(n\\mapsto 1/n)\\longrightarrow 0"
+guidance = '''
+**Plan.** Use the earlier exercise **Make a positive tolerance times an index exceed one**, then extend its product inequality from that index to any larger one. The comparison of natural indices transfers to real numbers through `Nat.cast_le`.
+
+**Check.** The tail index is positive because its product with the positive tolerance exceeds one. This makes division preserve the comparison. The reciprocal is nonnegative, so its absolute value is the same number. The proof only concerns the positive tail.
+'''
+
+[[entries]]
+id = "analysis_unique_limit"
+title = "Prove a sequence cannot have two different limits"
+section = "4 · Sequential limits"
+kind = "theorem"
+statement = "(prooflab_analysis_seq_limit u l) ∧ (prooflab_analysis_seq_limit u m) → (l = m)"
+goal = "l = m"
+variables = [{ id = "u", type = "Nat → ℝ" }, { id = "l", type = "ℝ" }, { id = "m", type = "ℝ" }]
+hypotheses = [{ id = "hl", type = "prooflab_analysis_seq_limit u l" }, { id = "hm", type = "prooflab_analysis_seq_limit u m" }]
+latex = "u\\longrightarrow\\ell\\land u\\longrightarrow m\\quad\\Longrightarrow\\quad\\ell=m"
+guidance = '''
+**Plan.** If the two proposed limits differ, use half their distance as one tolerance for both limits. Choose an index late enough for both estimates and use the term at that index as the middle point on the line.
+
+**Check.** Compare the direction of the first tail estimate with the direction needed by the distance triangle rule. The two strict bounds together would make the total route strictly shorter than the distance between the limits. Explain where the contradiction occurs.
+'''
+
+[[entries]]
+id = "analysis_continuous"
+title = "Continuity at a point"
+section = "5 · Epsilon–delta continuity"
+kind = "definition"
+statement = "ContinuousAt(f, a) ↔ ∀ ε > 0, ∃ δ > 0, ∀ x, |x-a| < δ → |f x-f a| < ε"
+signature = "(f : ℝ → ℝ) (a : ℝ) : Prop"
+value = "∀ epsilon : ℝ, 0 < epsilon → ∃ delta : ℝ, 0 < delta ∧ (∀ x : ℝ, |x - a| < delta → |f x - f a| < epsilon)"
+latex = "\\operatorname{ContinuousAt}(f,a)\\quad\\Longleftrightarrow\\quad\\forall\\varepsilon>0,\\ \\exists\\delta>0,\\ \\forall x,\\ |x-a|<\\delta\\to|f(x)-f(a)|<\\varepsilon"
+notation = "\\operatorname{ContinuousAt}($1,$2)"
+parameter_docs = { f = "A real-valued function of a real variable.", a = "The point at which continuity is tested." }
+guidance = '''
+**Read the two tolerances.** The output tolerance is supplied first. Choose a positive input radius that works for every point closer to the base point than that radius.
+
+**Compare with sequences.** A sequence proof chooses an index after which all errors are small. Here you choose a neighborhood and prove a uniform estimate for points inside it.
+'''
+
+[[entries]]
+id = "analysis_identity_continuous"
+title = "Transfer the tolerance for the identity map"
+section = "5 · Epsilon–delta continuity"
+kind = "theorem"
+statement = "prooflab_analysis_continuous (fun x => x) a"
+goal = "prooflab_analysis_continuous (fun x => x) a"
+variables = [{ id = "a", type = "ℝ" }]
+worked = true
+proof = '''
+Unfold [analysis_continuous].
+Introduce epsilon.
+Introduce positive.
+Witness epsilon.
+Split.
+Use [positive].
+Introduce x.
+Introduce close.
+Use [close].
+'''
+latex = "\\operatorname{ContinuousAt}(x\\mapsto x,a)"
+guidance = '''
+**Read the target.** The input error and output error have the same expression for the identity function. Use the output tolerance itself as the input radius.
+
+**Follow the proof.** After supplying the witness, verify its positivity before introducing an arbitrary point and its closeness assumption. Lean reduces the applications of the identity function to their arguments.
+'''
+
+[[entries]]
+id = "analysis_constant_continuous"
+title = "Choose a radius for a constant map"
+section = "5 · Epsilon–delta continuity"
+kind = "theorem"
+statement = "prooflab_analysis_continuous (fun x => c) a"
+goal = "prooflab_analysis_continuous (fun x => c) a"
+variables = [{ id = "a", type = "ℝ" }, { id = "c", type = "ℝ" }]
+latex = "\\operatorname{ContinuousAt}(x\\mapsto c,a)"
+guidance = '''
+**Plan.** A constant function produces zero output error at every input. Decide how this affects your choice of a positive radius.
+
+**Check.** The target after choosing a radius is a conjunction. The first part confirms the sign of the chosen radius. The second compares the output error with the originally supplied tolerance.
+'''
+
+[[entries]]
+id = "analysis_translation_continuous"
+title = "Control output distance for a translation"
+section = "5 · Epsilon–delta continuity"
+kind = "theorem"
+statement = "prooflab_analysis_continuous (fun x => x + c) a"
+goal = "prooflab_analysis_continuous (fun x => x + c) a"
+variables = [{ id = "a", type = "ℝ" }, { id = "c", type = "ℝ" }]
+latex = "\\operatorname{ContinuousAt}(x\\mapsto x+c,a)"
+guidance = '''
+**Plan.** The difference between the two translated outputs equals the difference between the two inputs. Use an arithmetic identity to extract the input error.
+
+**Check.** Try the same radius as for the identity map. The tolerance comparison after your rewrite should match the input closeness already in the local context.
+'''
+
+[[entries]]
+id = "analysis_output_shift_continuous"
+title = "Translate the output of a continuous function"
+section = "5 · Epsilon–delta continuity"
+kind = "theorem"
+statement = "(prooflab_analysis_continuous f a) → (prooflab_analysis_continuous (fun x => f x + c) a)"
+goal = "prooflab_analysis_continuous (fun x => f x + c) a"
+variables = [{ id = "f", type = "ℝ → ℝ" }, { id = "a", type = "ℝ" }, { id = "c", type = "ℝ" }]
+hypotheses = [{ id = "hf", type = "prooflab_analysis_continuous f a" }]
+latex = "\\operatorname{ContinuousAt}(f,a)\\quad\\Longrightarrow\\quad\\operatorname{ContinuousAt}(x\\mapsto f(x)+c,a)"
+guidance = '''
+**Plan.** Leave the input neighborhood unchanged. When the original continuity premise supplies a radius, keep its positivity certificate and its estimate as two separate local facts.
+
+**Check.** This is the output-distance computation from the translation exercise, now with arbitrary function values. After rewriting, use the original estimate at the arbitrary point.
+'''
+
+[[entries]]
+id = "analysis_sum_continuous"
+title = "Combine two continuity radii"
+section = "5 · Epsilon–delta continuity"
+kind = "theorem"
+statement = "(prooflab_analysis_continuous f a) ∧ (prooflab_analysis_continuous g a) → (prooflab_analysis_continuous (fun x => f x + g x) a)"
+goal = "prooflab_analysis_continuous (fun x => f x + g x) a"
+variables = [{ id = "f", type = "ℝ → ℝ" }, { id = "g", type = "ℝ → ℝ" }, { id = "a", type = "ℝ" }]
+hypotheses = [{ id = "hf", type = "prooflab_analysis_continuous f a" }, { id = "hg", type = "prooflab_analysis_continuous g a" }]
+latex = "\\operatorname{ContinuousAt}(f,a)\\land\\operatorname{ContinuousAt}(g,a)\\quad\\Longrightarrow\\quad\\operatorname{ContinuousAt}(x\\mapsto f(x)+g(x),a)"
+guidance = '''
+**Plan.** Split the output tolerance as in the sum-of-sequences example. Here a smaller input radius makes the closeness condition stronger. Compare that choice with the direction needed for sequence thresholds.
+
+**Check.** Choose a radius for which both original estimates apply. Use the triangle inequality for the sum of the errors and leave the arithmetic solver to combine the strict bounds. Track where positivity is needed at each existential step.
+'''
+
+[[entries]]
+id = "analysis_continuous_sequence"
+title = "Apply continuity to a convergent sequence"
+section = "5 · Epsilon–delta continuity"
+kind = "theorem"
+statement = "(prooflab_analysis_seq_limit u a) ∧ (prooflab_analysis_continuous f a) → (prooflab_analysis_seq_limit (fun n => f (u n)) (f a))"
+goal = "prooflab_analysis_seq_limit (fun n => f (u n)) (f a)"
+variables = [{ id = "f", type = "ℝ → ℝ" }, { id = "u", type = "Nat → ℝ" }, { id = "a", type = "ℝ" }]
+hypotheses = [{ id = "hu", type = "prooflab_analysis_seq_limit u a" }, { id = "hf", type = "prooflab_analysis_continuous f a" }]
+latex = "u\\longrightarrow a\\ \\land\\ \\operatorname{ContinuousAt}(f,a)\\quad\\Longrightarrow\\quad(n\\mapsto f(u(n)))\\longrightarrow f(a)"
+guidance = '''
+**Plan.** Start with an output tolerance. Continuity supplies an input radius for that tolerance. Then convergence supplies an index after which the sequence lies within that radius.
+
+**Check.** The order of the choices is important. The index may depend on the radius, and the radius may depend on the output tolerance. At an arbitrary tail index, connect the input bound to the output bound by specializing the continuity estimate at the sequence value.
+'''

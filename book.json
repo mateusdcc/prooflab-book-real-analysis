@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "real-analysis",
+  "title": "Real-line analysis",
+  "description": "Prove results about order, distance, least upper bounds, sequential limits, and continuity over the real numbers.",
+  "deck": "book.toml",
+  "requires": [
+    "tutorial"
+  ],
+  "runtime": "mathlib"
+}
